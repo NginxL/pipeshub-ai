@@ -88,3 +88,11 @@ async def kv_list_keys(store: "PostgresKeyValueStore[bytes]", directory: str) ->
 async def kv_copy_prepare(store: "PostgresKeyValueStore[bytes]", key: str, value: bytes) -> None:
     """Runs before ``app.scripts.kv_redis_to_postgres`` writes ``value`` to ``key`` (and before its rolled-back check of that write),
     bound to the org ``kv_key_org`` names. This build's store admits every entry the login may write, so it does nothing."""
+
+
+def worker_config_service(base: object) -> object:
+    """The configuration service the parsing and extraction services read settings through, built on ``base`` (their
+    ``ConfigurationService``). These services answer requests for an org, so a build whose settings are kept per org
+    returns a service that reads the requesting org's. Typed ``object`` so this module stays import-free. Here settings
+    belong to the whole install, so it is ``base``."""
+    return base
